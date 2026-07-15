@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приглашение Марины и Сергея</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Marck+Script&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #a68b5a;
+            --heart-red: #d44d5c;
+            --pearl: radial-gradient(circle at 30% 30%, #ffffff 0%, #fdfdfd 20%, #e0e0e0 60%, #b0b0b0 100%);
+        }
+
+        body, html {
+            margin: 0; padding: 0; width: 100%; min-height: 100vh;
+            background: linear-gradient(rgba(220, 211, 201, 0.8), rgba(220, 211, 201, 0.8)), 
+                        url('https://images.unsplash.com/photo-1523438885200-e635ba2c371e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex; justify-content: center; align-items: center;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .main-container {
+            display: flex; justify-content: center; align-items: center;
+            width: 100%; min-height: 100vh; position: relative;
+        }
+
+        /* --- КОНВЕРТ --- */
+        .envelope-wrapper {
+            position: relative; width: 350px; height: 250px;
+            cursor: pointer; z-index: 200; transition: transform 0.6s ease-in-out;
+        }
+
+        .envelope {
+            position: absolute; width: 100%; height: 100%;
+            background: #fdfaf6;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .envelope::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://www.transparenttextures.com/patterns/floral-paper.png');
+            opacity: 0.1;
+        }
+
+        .flap {
+            position: absolute; top: 0; width: 0; height: 0;
+            border-left: 175px solid transparent;
+            border-right: 175px solid transparent;
+            border-top: 140px solid #dcd3c9;
+            transform-origin: top; transition: 0.6s ease-in-out;
+            z-index: 5;
+            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.1));
+        }
+
+        .wax-seal {
+            position: absolute; top: 130px; left: 50%;
+            width: 70px; height: 70px; background: radial-gradient(circle, #a12d30, #7a1d1f);
+            border-radius: 50%; transform: translate(-50%, -50%);
+            z-index: 6; display: flex; align-items: center; justify-content: center;
+            color: #f1d297; font-family: 'Playfair Display', serif;
+            font-weight: bold; font-size: 1.1em;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4), inset 0 0 10px rgba(0,0,0,0.3);
+            border: 1px solid #631517; transition: 0.5s;
+        }
+        .wax-seal::after { content: "M & S"; }
+
+        .envelope-wrapper.open .flap { transform: rotateX(180deg); z-index: 1; }
+        .envelope-wrapper.open .wax-seal { opacity: 0; transform: translate(-50%, -150%) scale(0.5); }
+        .is-hidden { display: none !important; }
+
+        /* --- ОТКРЫТКА --- */
+        .card {
+            display: none; background: #ffffff;
+            background-image: url('https://www.transparenttextures.com/patterns/handmade-paper.png');
+            width: 100%; max-width: 480px; padding: 50px 30px;
+            box-shadow: 0 50px 100px rgba(0,0,0,0.2);
+            position: relative; text-align: center; border-radius: 2px;
+            z-index: 10;
+        }
+
+        .card.active { display: block; animation: cardIn 1.2s ease-out forwards; }
+
+        @keyframes cardIn {
+            from { transform: translateY(150px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .pearl {
+            position: absolute; width: 18px; height: 18px;
+            background: var(--pearl); border-radius: 50%;
+            box-shadow: 2px 4px 8px rgba(0,0,0,0.15); z-index: 5;
+        }
+        .p1 { top: 12px; left: 12px; } .p2 { top: 12px; right: 12px; }
+        .p3 { bottom: 12px; left: 12px; } .p4 { bottom: 12px; right: 12px; }
+
+        .card-inner-border {
+            position: absolute; top: 15px; left: 15px; right: 15px; bottom: 15px;
+            border: 1px solid var(--gold); pointer-events: none; opacity: 0.3;
+        }
+
+        .names { font-family: 'Great Vibes', cursive; font-size: 4.5em; color: var(--gold); margin: 0; }
+        .welcome { font-family: 'Playfair Display', serif; font-size: 1.6em; font-style: italic; margin: 30px 0 10px; color: #222; }
+        .message { font-family: 'Marck Script', cursive; font-size: 1.5em; line-height: 1.5; color: #444; margin-bottom: 35px; }
+
+        .calendar-box {
+            background: #fff; padding: 25px; margin: 0 auto 35px;
+            max-width: 280px; border: 1px solid #f0ede8;
+        }
+        .month { font-family: 'Playfair Display', serif; font-weight: bold; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; }
+        .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+        .day-label { font-size: 0.7em; font-weight: bold; color: #999; }
+        .day { font-size: 0.9em; padding: 5px 0; color: #666; position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; }
+
+        .wedding-day { color: white !important; font-weight: bold; }
+        .wedding-day svg {
+            position: absolute; width: 40px; height: 40px;
+            fill: var(--heart-red); z-index: -1;
+            top: 50%; left: 50%; transform: translate(-50%, -50%);
+        }
+
+        .timer-box { font-family: 'Playfair Display', serif; color: var(--gold); margin: 30px 0; padding: 15px; border-top: 1px double #eee; border-bottom: 1px double #eee; }
+        .timer-val { font-size: 1.5em; font-weight: bold; display: block; color: #333; margin-top: 5px; }
+
+        .time { font-family: 'Playfair Display', serif; font-size: 2.3em; color: var(--gold); display: block; margin-top: 15px; }
+        .place-name { font-weight: bold; letter-spacing: 1px; margin-top: 5px; font-size: 0.9em; color: #333; }
+        
+        .address-info { background: #fdfaf6; padding: 20px; border: 1px solid #eee; margin: 25px 0; font-size: 0.95em; line-height: 1.6; }
+        .btn-map { display: inline-block; padding: 16px 40px; background: var(--gold); color: white; text-decoration: none; font-size: 0.8em; font-weight: bold; letter-spacing: 2px; }
+        
+        .rsvp-call { margin-top: 25px; font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.1em; color: #444; }
+
+        footer { font-family: 'Great Vibes', cursive; font-size: 2.5em; color: var(--gold); margin-top: 40px; }
+        
+        .hint { position: absolute; bottom: -60px; width: 100%; text-align: center; color: white; font-style: italic; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <!-- ШАГ 1: КОНВЕРТ -->
+        <div class="envelope-wrapper" id="envelopeWrap" onclick="openEnvelope()">
+            <div class="flap"></div>
+            <div class="envelope"></div>
+            <div class="wax-seal"></div>
+            <div class="hint">Нажмите, чтобы открыть письмо</div>
+        </div>
+
+        <!-- ШАГ 2: ОТКРЫТКА -->
+        <div class="card" id="inviteCard">
+            <div class="pearl p1"></div><div class="pearl p2"></div>
+            <div class="pearl p3"></div><div class="pearl p4"></div>
+            <div class="card-inner-border"></div>
+
+            <div class="names">Марина & Сергей</div>
+            <div class="welcome">Самые близкие и любимые!</div>
+            <div class="message">
+                Приглашаем вас разделить нашу радость <br>
+                и стать свидетелями начала нашей <br>
+                новой счастливой истории...
+            </div>
+
+            <div class="calendar-box">
+                <div class="month">Сентябрь 2026</div>
+                <div class="grid">
+                    <div class="day-label">ПН</div><div class="day-label">ВТ</div><div class="day-label">СР</div><div class="day-label">ЧТ</div><div class="day-label">ПТ</div><div class="day-label">СБ</div><div class="day-label">ВС</div>
+                    <div class="day"></div><div class="day">1</div><div class="day">2</div><div class="day">3</div><div class="day">4</div><div class="day">5</div><div class="day">6</div>
+                    <div class="day">7</div><div class="day">8</div><div class="day">9</div><div class="day">10</div><div class="day">11</div>
+                    <div class="day wedding-day">
+                        12
+                        <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </div>
+                    <div class="day">13</div><div class="day">14</div><div class="day">15</div><div class="day">16</div><div class="day">17</div><div class="day">18</div><div class="day">19</div><div class="day">20</div><div class="day">21</div><div class="day">22</div><div class="day">23</div><div class="day">24</div><div class="day">25</div><div class="day">26</div><div class="day">27</div><div class="day">28</div><div class="day">29</div><div class="day">30</div>
+                </div>
+            </div>
+
+            <div class="timer-box">
+                До торжества осталось:
+                <span class="timer-val" id="timer">...</span>
+            </div>
+
+            <div class="event">
+                <span class="time">16:00</span>
+                <div class="place-name">СВАДЕБНАЯ РЕГИСТРАЦИЯ</div>
+            </div>
+            <div class="event">
+                <span class="time">17:00</span>
+                <div class="place-name">ТОРЖЕСТВЕННЫЙ УЖИН</div>
+            </div>
+
+            <div class="address-info">
+                <strong>Где всё произойдет:</strong><br>
+                Санкт-Петербург, посёлок Стрельна,<br>
+                Санкт-Петербургское шоссе, 58А
+            </div>
+
+            <a href="https://yandex.ru/maps/?text=Стрельна+Санкт-Петербургское+шоссе+58А" target="_blank" class="btn-map">КАРТА ПРОЕЗДА</a>
+
+            <div class="rsvp-call">
+                Дайте нам знать, будете ли вы присутствовать на торжестве
+            </div>
+
+            <footer>До встречи!</footer>
+        </div>
+    </div>
+
+    <script>
+        function openEnvelope() {
+            const wrap = document.getElementById('envelopeWrap');
+            const card = document.getElementById('inviteCard');
+            wrap.classList.add('open');
+            setTimeout(() => {
+                wrap.classList.add('is-hidden');
+                card.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 850);
+        }
+
+        const weddingDate = new Date("Sep 12, 2026 16:00:00").getTime();
+        function updateTimer() {
+            const now = new Date().getTime();
+            const diff = weddingDate - now;
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById("timer").innerHTML = d + "д. " + h + "ч. " + m + "м.";
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+    </script>
+</body>
+</html>
